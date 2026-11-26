@@ -1,0 +1,195 @@
+<Window x:Class="GomselmashWarranty.WPF.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:vm="clr-namespace:GomselmashWarranty.WPF.ViewModels"
+        xmlns:views="clr-namespace:GomselmashWarranty.WPF.Views"
+        mc:Ignorable="d"
+        Title="ОАО &quot;Гомсельмаш&quot; — Гарантийное обслуживание"
+        Height="900" Width="1500"
+        MinHeight="700" MinWidth="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="{DynamicResource MaterialDesignFont}"
+        Loaded="Window_Loaded">
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <views:DashboardView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:RequestsViewModel}">
+            <views:RequestsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:RequestEditViewModel}">
+            <views:RequestEditView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CompaniesViewModel}">
+            <views:CompaniesView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:FarmsViewModel}">
+            <views:FarmsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DetailsViewModel}">
+            <views:DetailsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:RIOEmployeesViewModel}">
+            <views:RIOEmployeesView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:UsersViewModel}">
+            <views:UsersView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ReportsViewModel}">
+            <views:ReportsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <views:SettingsView/>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Window.InputBindings>
+        <KeyBinding Key="F5" Command="{Binding RefreshCurrentCommand}"/>
+    </Window.InputBindings>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Border Grid.Row="0" Background="{DynamicResource PrimaryHueMidBrush}" Padding="16,10">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <materialDesign:PackIcon Kind="Factory" Foreground="White" Width="28" Height="28" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBlock Text="ОАО &quot;Гомсельмаш&quot; — Гарантийное обслуживание"
+                               Foreground="White" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                    <materialDesign:PackIcon Kind="AccountCircle" Foreground="White" Width="22" Height="22" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBlock Text="{Binding CurrentUserName}" Foreground="White" FontSize="14" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <Border Background="#33FFFFFF" CornerRadius="4" Padding="8,2" Margin="0,0,16,0">
+                        <TextBlock Text="{Binding CurrentUserRole}" Foreground="White" FontSize="12" VerticalAlignment="Center"/>
+                    </Border>
+                    <Button Command="{Binding LogoutCommand}" Style="{StaticResource MaterialDesignOutlinedLightButton}"
+                            Foreground="White" BorderBrush="White" Content="Выйти" Height="32"/>
+                </StackPanel>
+                <TextBlock/>
+            </DockPanel>
+        </Border>
+
+        <!-- Основная область -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Левое меню -->
+            <Border Grid.Column="0" Background="{DynamicResource MaterialDesignCardBackground}" BorderBrush="{DynamicResource MaterialDesignDivider}" BorderThickness="0,0,1,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="8,12">
+                        <TextBlock Text="МЕНЮ" Margin="12,8,0,8" FontSize="12" Opacity="0.6" FontWeight="SemiBold"/>
+
+                        <Button Command="{Binding NavigateToDashboardCommand}" Style="{StaticResource MaterialDesignFlatButton}"
+                                HorizontalContentAlignment="Left" Margin="0,2" Height="42">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="ViewDashboard" Width="20" Height="20" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Дашборд" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Command="{Binding NavigateToRequestsCommand}" Style="{StaticResource MaterialDesignFlatButton}"
+                                HorizontalContentAlignment="Left" Margin="0,2" Height="42">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="FileDocumentEdit" Width="20" Height="20" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Заявки" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Separator Margin="8,8"/>
+
+                        <TextBlock Text="СПРАВОЧНИКИ" Margin="12,8,0,8" FontSize="12" Opacity="0.6" FontWeight="SemiBold"/>
+
+                        <Button Command="{Binding NavigateToCompaniesCommand}" Style="{StaticResource MaterialDesignFlatButton}"
+                                HorizontalContentAlignment="Left" Margin="0,2" Height="40">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="Domain" Width="20" Height="20" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Компании" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Command="{Binding NavigateToFarmsCommand}" Style="{StaticResource MaterialDesignFlatButton}"
+                                HorizontalContentAlignment="Left" Margin="0,2" Height="40">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="Barn" Width="20" Height="20" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Хозяйства" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Command="{Binding NavigateToDetailsCommand}" Style="{StaticResource MaterialDesignFlatButton}"
+                                HorizontalContentAlignment="Left" Margin="0,2" Height="40">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="Cog" Width="20" Height="20" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Детали АСЕ" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Command="{Binding NavigateToEmployeesCommand}" Style="{StaticResource MaterialDesignFlatButton}"
+                                HorizontalContentAlignment="Left" Margin="0,2" Height="40">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="AccountHardHat" Width="20" Height="20" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Сотрудники РИО" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Separator Margin="8,8"/>
+
+                        <Button Command="{Binding NavigateToUsersCommand}" Style="{StaticResource MaterialDesignFlatButton}"
+                                HorizontalContentAlignment="Left" Margin="0,2" Height="42"
+                                Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="AccountGroup" Width="20" Height="20" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Пользователи" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Command="{Binding NavigateToReportsCommand}" Style="{StaticResource MaterialDesignFlatButton}"
+                                HorizontalContentAlignment="Left" Margin="0,2" Height="42">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="ChartBar" Width="20" Height="20" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Отчёты" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Command="{Binding NavigateToSettingsCommand}" Style="{StaticResource MaterialDesignFlatButton}"
+                                HorizontalContentAlignment="Left" Margin="0,2" Height="42">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="Settings" Width="20" Height="20" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Настройки" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Контент -->
+            <Border Grid.Column="1" Padding="16" Background="{DynamicResource MaterialDesignPaper}">
+                <ContentControl Content="{Binding CurrentViewModel}"/>
+            </Border>
+        </Grid>
+
+        <!-- Статус-бар -->
+        <Border Grid.Row="2" Background="{DynamicResource MaterialDesignToolBarBackground}" Padding="16,6" BorderBrush="{DynamicResource MaterialDesignDivider}" BorderThickness="0,1,0,0">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Left" Text="{Binding CurrentDateTime}" VerticalAlignment="Center"/>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Заявок в работе: " VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding InWorkCount}" FontWeight="Bold" VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>
